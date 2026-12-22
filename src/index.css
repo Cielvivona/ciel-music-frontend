@@ -1,0 +1,521 @@
+/* japanese  */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap');
+
+
+:root {
+  --text: #6b6375;
+  --text-h: #08060d;
+  --bg: #fff;
+  --border: #e5e4e7;
+  --code-bg: #f4f3ec;
+  --accent: #aa3bff;
+  --accent-bg: rgba(170, 59, 255, 0.1);
+  --accent-border: rgba(170, 59, 255, 0.5);
+  --social-bg: rgba(244, 243, 236, 0.5);
+  --shadow:
+    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 18px/145% var(--sans);
+  letter-spacing: 0.18px;
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #9ca3af;
+    --text-h: #f3f4f6;
+    --bg: #16171d;
+    --border: #2e303a;
+    --code-bg: #1f2028;
+    --accent: #c084fc;
+    --accent-bg: rgba(192, 132, 252, 0.15);
+    --accent-border: rgba(192, 132, 252, 0.5);
+    --social-bg: rgba(47, 48, 58, 0.5);
+    --shadow:
+      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+  }
+
+  #social .button-icon {
+    filter: invert(1) brightness(2);
+  }
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  width: 1126px;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  border-inline: 1px solid var(--border);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+h1,
+h2 {
+  font-family: var(--heading);
+  font-weight: 500;
+  color: var(--text-h);
+}
+
+h1 {
+  font-size: 56px;
+  letter-spacing: -1.68px;
+  margin: 32px 0;
+  @media (max-width: 1024px) {
+    font-size: 36px;
+    margin: 20px 0;
+  }
+}
+h2 {
+  font-size: 24px;
+  line-height: 118%;
+  letter-spacing: -0.24px;
+  margin: 0 0 8px;
+  @media (max-width: 1024px) {
+    font-size: 20px;
+  }
+}
+p {
+  margin: 0;
+}
+
+code,
+.counter {
+  font-family: var(--mono);
+  display: inline-flex;
+  border-radius: 4px;
+  color: var(--text-h);
+}
+
+code {
+  font-size: 15px;
+  line-height: 135%;
+  padding: 4px 8px;
+  background: var(--code-bg);
+}
+
+
+body {
+  margin: 0;
+  display: block;
+  background: #121212;
+  color: #ffffff;
+}
+
+#root {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 32px;
+  box-sizing: border-box;
+}
+
+.artist-detail {
+  width: 100%;
+  text-align: left;
+}
+
+.artist-detail h1 {
+  font-size: 48px;
+  margin-bottom: 8px;
+}
+
+.artist-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.discography-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 32px;
+}
+
+.albums-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+  width: 100%;
+  margin-top: 16px;
+}
+
+.album-card {
+  background: #1c1c1c;
+  border-radius: 12px;
+  padding: 16px;
+  margin: 0;
+  min-width: 0;
+  text-align: left;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.album-card:hover {
+  background: #292929;
+  transform: translateY(-4px);
+}
+
+.album-cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px #00000050;
+}
+
+.album-card h3 {
+  font-size: 16px;
+  margin: 14px 0 6px;
+  overflow-wrap: anywhere;
+}
+
+.album-card p {
+  color: #b3b3b3;
+  font-size: 13px;
+}
+
+.album-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.album-actions a,
+.album-actions button {
+  font-size: 12px;
+}
+
+.album-actions button {
+  background: #303030;
+  color: #ff7777;
+}
+
+.error-message {
+  color: #ff7777;
+}
+
+@media (max-width: 600px) {
+  #root {
+    padding: 16px;
+  }
+
+  .albums-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .album-card {
+    padding: 10px;
+  }
+
+  .artist-detail h1 {
+    font-size: 32px;
+  }
+
+  .album-actions {
+    flex-wrap: wrap;
+  }
+}
+
+body {
+  font-family: "Noto Sans JP", sans-serif;
+}
+
+h1, h2, h3 {
+  color: #ffffff;
+}
+
+a, a:visited {
+  color: #b69cff;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #d8caff;
+}
+
+/* Artist profile */
+
+.artist-photo {
+  display: block;
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-top: 24px;
+}
+
+.album-link {
+  display: block;
+  text-decoration: none;
+}
+
+.album-link img {
+  transition: transform 0.2s ease;
+}
+
+.album-link:hover img {
+  transform: scale(1.03);
+}
+
+/* Album detail */
+
+.album-detail {
+  width: 100%;
+  text-align: left;
+}
+
+.album-header {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 32px;
+  margin: 24px 0;
+  border-radius: 16px;
+  background: linear-gradient(
+    135deg,
+    #392b50,
+    #1b1822,
+    #121212
+  );
+}
+
+.album-header img {
+  width: 240px;
+  max-width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 12px 30px #0008;
+}
+
+.album-header h1 {
+  font-size: clamp(28px, 5vw, 56px);
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+
+.album-header p {
+  color: #b3b3b3;
+}
+
+.tracklist {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0 32px;
+}
+
+.tracklist th,
+.tracklist td {
+  padding: 16px;
+  text-align: left;
+  border-bottom: 1px solid #292929;
+}
+
+.tracklist th {
+  color: #b3b3b3;
+  font-weight: 400;
+}
+
+.tracklist tbody tr:hover {
+  background: #252525;
+}
+
+.tracklist td:first-child,
+.tracklist td:last-child {
+  color: #b3b3b3;
+  width: 70px;
+}
+
+@media (max-width: 600px) {
+  .album-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+  }
+
+  .tracklist th,
+  .tracklist td {
+    padding: 10px;
+  }
+}
+
+.explore-page {
+  width: 100%;
+  text-align: left;
+}
+
+.search-form {
+  display: flex;
+  gap: 12px;
+  margin: 32px 0;
+}
+
+.search-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 16px;
+  background: #242424;
+  border: 1px solid #444;
+  border-radius: 30px;
+  color: white;
+  font-size: 16px;
+}
+
+.search-form button {
+  background: #8b5cf6;
+  color: white;
+  border-radius: 30px;
+  padding: 12px 28px;
+}
+
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.explore-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: #1c1c1c;
+  border-radius: 12px;
+}
+
+.explore-card h3,
+.explore-card p {
+  margin: 0;
+}
+
+.explore-card p {
+  color: #b3b3b3;
+}
+
+.artist-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8b5cf6, #312047);
+  display: grid;
+  place-items: center;
+  font-size: 42px;
+  font-weight: bold;
+  color: white;
+}
+
+.explore-card button {
+  margin-top: auto;
+  background: #8b5cf6;
+  color: white;
+}
+
+.explore-credit {
+  margin-top: 40px;
+  color: #888;
+  font-size: 13px;
+}
+
+/* Artists library */
+
+.artists-page {
+  width: 100%;
+  text-align: left;
+}
+
+.artists-tabs {
+  display: flex;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.artists-tabs button {
+  background: #242424;
+  color: #b3b3b3;
+  border: 1px solid transparent;
+  border-radius: 30px;
+  padding: 12px 24px;
+  transition: 0.2s;
+}
+
+.artists-tabs button:hover {
+  background: #333;
+  color: white;
+}
+
+.artists-tabs button.active {
+  background: #8b5cf6;
+  color: white;
+}
+
+.library-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.library-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 24px;
+  background: #1c1c1c;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.library-card:hover {
+  background: #292929;
+}
+
+.library-card h2 {
+  font-size: 20px;
+  margin: 12px 0 0;
+  color: white;
+}
+
+.library-card p {
+  color: #b3b3b3;
+  margin: 0;
+  font-size: 14px;
+}
+
+.library-card span {
+  margin-top: 12px;
+  color: #b69cff;
+}
+
+.library-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+}
