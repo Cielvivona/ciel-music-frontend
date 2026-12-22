@@ -6,9 +6,14 @@ export default function Layout() {
     <>
       <Navbar />
       <Outlet />
-      <footer>
-        Ciel Music API &copy; {new Date().getFullYear()}
-      </footer>
+      <footer className="footer">
+  <p>© {new Date().getFullYear()} Ciel Music</p>
+
+  <p className="art-credits">
+    Alma-chan artwork by Bian.katz · miaumiauzmiau ·
+    matox_17 / matox177
+  </p>
+</footer>
     </>
   );
 }

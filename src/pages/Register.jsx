@@ -43,6 +43,12 @@ export default function Register() {
     <main>
       <h1>Crear cuenta</h1>
 
+      <img
+        src="/alma-register.png"
+        alt="Alma - Ciel Music API"
+        className="register-alma"
+      />
+
       <form onSubmit={handleSubmit(onSubmit)}>
         <div>
           <label>Nombre</label>
