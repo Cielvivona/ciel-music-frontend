@@ -20,11 +20,11 @@ export default function Register() {
     register,
     handleSubmit,
     formState: { errors, isSubmitting }
-  } = useForm({
+  } = useForm<z.infer<typeof schema>>({
     resolver: zodResolver(schema)
   });
 
-  async function onSubmit(datos) {
+  async function onSubmit(datos: z.infer<typeof schema>) {
     setError("");
 
     try {
@@ -35,7 +35,7 @@ export default function Register() {
 
       navigate("/login");
     } catch (err) {
-      setError(err.message);
+      setError(err instanceof Error ? err.message : "Error inesperado");
     }
   }
 

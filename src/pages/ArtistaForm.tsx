@@ -1,3 +1,4 @@
+import type { Artista } from "../types/models";
 
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -26,13 +27,13 @@ export default function ArtistaForm() {
     handleSubmit,
     reset,
     formState: { errors, isSubmitting }
-  } = useForm({
+  } = useForm<z.infer<typeof schema>>({
     resolver: zodResolver(schema)
   });
 
   useEffect(() => {
     if (id) {
-      apiRequest(`/api/db/artistas/${id}`)
+      apiRequest<Artista>(`/api/db/artistas/${id}`)
         .then((artista) => {
           reset({
             nombre: artista.nombre,
@@ -40,16 +41,16 @@ export default function ArtistaForm() {
             genero: artista.genero || ""
           });
         })
-        .catch((err) => setLoadError(err.message))
+        .catch((err) => setLoadError(err instanceof Error ? err.message : "Error inesperado"))
         .finally(() => setLoading(false));
     }
   }, [id, reset]);
 
-  async function onSubmit(datos) {
+  async function onSubmit(datos: z.infer<typeof schema>) {
     setError("");
 
     try {
-      const artista = await apiRequest(
+      const artista = await apiRequest<Artista>(
         editando
           ? `/api/db/artistas/${id}`
           : "/api/db/artistas",
@@ -61,7 +62,7 @@ export default function ArtistaForm() {
 
       navigate(`/artistas/${artista.id}`);
     } catch (err) {
-      setError(err.message);
+      setError(err instanceof Error ? err.message : "Error inesperado");
     }
   }
 

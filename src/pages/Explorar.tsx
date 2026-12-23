@@ -1,3 +1,5 @@
+import type { FormEvent } from "react";
+import type { Artista, MusicBrainzArtist, MusicBrainzResponse } from "../types/models";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { apiRequest } from "../services/api";
@@ -8,13 +10,13 @@ export default function Explorar() {
   const navigate = useNavigate();
 
   const [nombre, setNombre] = useState("");
-  const [resultados, setResultados] = useState([]);
+  const [resultados, setResultados] = useState<MusicBrainzArtist[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [buscado, setBuscado] = useState(false);
-  const [importando, setImportando] = useState(null);
+  const [importando, setImportando] = useState<string | null>(null);
 
-  async function buscar(e) {
+  async function buscar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
     if (!nombre.trim()) return;
@@ -25,7 +27,7 @@ export default function Explorar() {
     setBuscado(false);
 
     try {
-      const datos = await apiRequest(
+      const datos = await apiRequest<MusicBrainzResponse>(
         `/api/artistas?nombre=${encodeURIComponent(nombre.trim())}`
       );
 
@@ -33,18 +35,18 @@ export default function Explorar() {
       setBuscado(true);
 
     } catch (err) {
-      setError(err.message);
+      setError(err instanceof Error ? err.message : "Error inesperado");
     } finally {
       setLoading(false);
     }
   }
 
-  async function importar(artista) {
+  async function importar(artista: MusicBrainzArtist) {
     setImportando(artista.id);
     setError("");
 
     try {
-      const nuevo = await apiRequest("/api/db/artistas", {
+      const nuevo = await apiRequest<Artista>("/api/db/artistas", {
         method: "POST",
         body: JSON.stringify({
           nombre: artista.nombre,
@@ -56,7 +58,7 @@ export default function Explorar() {
       navigate(`/artistas/${nuevo.id}`);
 
     } catch (err) {
-      setError(err.message);
+      setError(err instanceof Error ? err.message : "Error inesperado");
     } finally {
       setImportando(null);
     }

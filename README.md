@@ -11,7 +11,7 @@ Final project for the Full Stack JavaScript course at BIOS — 2026.
 - React Router
 - React Hook Form
 - Zod
-- JavaScript
+- TypeScript (strict mode)
 - CSS
 - JWT Authentication
 
@@ -65,10 +65,11 @@ http://localhost:5173
 | `npm run dev` | Starts the development server. |
 | `npm run build` | Creates a production build. |
 | `npm run lint` | Checks code quality using ESLint. |
+| `npm run typecheck` | Checks TypeScript types without emitting files. |
 | `npm run preview` | Previews the production build locally. |
 
 ## Backend Repository
 
 https://github.com/Cielvivona/ciel-music-api
 
-The backend is a REST API built with Express, PostgreSQL, Prisma ORM, Zod
+The backend is a REST API built with TypeScript, Express, PostgreSQL, Prisma ORM, Zod and JWT authentication.

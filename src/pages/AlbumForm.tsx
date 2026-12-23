@@ -1,3 +1,4 @@
+import type { ArtistaDetalle } from "../types/models";
 
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -26,12 +27,12 @@ export default function AlbumForm() {
     handleSubmit,
     reset,
     formState: { errors, isSubmitting }
-  } = useForm({
+  } = useForm<z.infer<typeof schema>>({
     resolver: zodResolver(schema)
   });
 
   useEffect(() => {
-    apiRequest(`/api/db/artistas/${id}`)
+    apiRequest<ArtistaDetalle>(`/api/db/artistas/${id}`)
       .then((artista) => {
         if (albumId) {
           const album = artista.albums.find(
@@ -49,11 +50,11 @@ export default function AlbumForm() {
           });
         }
       })
-      .catch((err) => setLoadError(err.message))
+      .catch((err) => setLoadError(err instanceof Error ? err.message : "Error inesperado"))
       .finally(() => setLoading(false));
   }, [id, albumId, reset]);
 
-  async function onSubmit(datos) {
+  async function onSubmit(datos: z.infer<typeof schema>) {
     setError("");
 
     try {
@@ -72,7 +73,7 @@ export default function AlbumForm() {
 
       navigate(`/artistas/${id}`);
     } catch (err) {
-      setError(err.message);
+      setError(err instanceof Error ? err.message : "Error inesperado");
     }
   }
 

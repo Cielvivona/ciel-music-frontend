@@ -1,3 +1,4 @@
+import type { ArtistaDetalle as ArtistaDetalleData } from "../types/models";
 import { useEffect, useState } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { apiRequest } from "../services/api";
@@ -5,15 +6,16 @@ import { useAuth } from "../context/useAuth";
 
 export default function ArtistaDetalle() {
   const { id } = useParams();
+  if (!id) return <p>Artista no encontrado.</p>;
 
   return <ArtistaContenido key={id} id={id} />;
 }
 
-function ArtistaContenido({ id }) {
+function ArtistaContenido({ id }: { id: string }) {
   const navigate = useNavigate();
   const { isAuthenticated } = useAuth();
 
-  const [artista, setArtista] = useState(null);
+  const [artista, setArtista] = useState<ArtistaDetalleData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [deleteError, setDeleteError] = useState("");
@@ -22,7 +24,7 @@ function ArtistaContenido({ id }) {
   useEffect(() => {
     let activo = true;
 
-    apiRequest(`/api/db/artistas/${id}`)
+    apiRequest<ArtistaDetalleData>(`/api/db/artistas/${id}`)
       .then(datos => {
         if (activo) {
           setArtista(datos);
@@ -30,7 +32,7 @@ function ArtistaContenido({ id }) {
         }
       })
       .catch(err => {
-        if (activo) setError(err.message);
+        if (activo) setError(err instanceof Error ? err.message : "Error inesperado");
       })
       .finally(() => {
         if (activo) setLoading(false);
@@ -54,13 +56,13 @@ function ArtistaContenido({ id }) {
 
       navigate("/artistas");
     } catch (err) {
-      setDeleteError(err.message);
+      setDeleteError(err instanceof Error ? err.message : "Error inesperado");
     } finally {
       setDeleting(false);
     }
   }
 
-  async function eliminarAlbum(albumId) {
+  async function eliminarAlbum(albumId: number) {
     if (!window.confirm("¿Eliminar este álbum y sus canciones?")) return;
 
     setDeleteError("");
@@ -71,14 +73,14 @@ function ArtistaContenido({ id }) {
         method: "DELETE"
       });
 
-      setArtista(anterior => ({
+      setArtista(anterior => anterior === null ? null : ({
         ...anterior,
         albums: anterior.albums.filter(
           album => album.id !== albumId
         )
       }));
     } catch (err) {
-      setDeleteError(err.message);
+      setDeleteError(err instanceof Error ? err.message : "Error inesperado");
     } finally {
       setDeleting(false);
     }

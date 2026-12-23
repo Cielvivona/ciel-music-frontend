@@ -1,19 +1,20 @@
+import type { Artista, ArtistasResponse } from "../types/models";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { apiRequest } from "../services/api";
 import Explorar from "./Explorar";
 
 export default function Artistas() {
-  const [artistas, setArtistas] = useState([]);
+  const [artistas, setArtistas] = useState<Artista[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [pestana, setPestana] = useState("biblioteca");
   const [busqueda, setBusqueda] = useState("");
 
   useEffect(() => {
-    apiRequest("/api/db/artistas?limit=100")
+    apiRequest<ArtistasResponse>("/api/db/artistas?limit=100")
       .then(data => setArtistas(data.artistas))
-      .catch(err => setError(err.message))
+      .catch(err => setError(err instanceof Error ? err.message : "Error inesperado"))
       .finally(() => setLoading(false));
   }, []);
 

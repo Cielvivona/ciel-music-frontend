@@ -1,8 +1,9 @@
+import type { AlbumDetalle as AlbumDetalleData } from "../types/models";
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { apiRequest } from "../services/api";
 
-function formatearDuracion(ms) {
+function formatearDuracion(ms: number | null) {
   if (ms == null) return "—";
 
   const segundos = Math.floor(ms / 1000);
@@ -13,19 +14,20 @@ function formatearDuracion(ms) {
 
 export default function AlbumDetalle() {
   const { albumId } = useParams();
+  if (!albumId) return <p>Álbum no encontrado.</p>;
 
   return <AlbumContenido key={albumId} albumId={albumId} />;
 }
 
-function AlbumContenido({ albumId }) {
-  const [album, setAlbum] = useState(null);
+function AlbumContenido({ albumId }: { albumId: string }) {
+  const [album, setAlbum] = useState<AlbumDetalleData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   useEffect(() => {
     let activo = true;
 
-    apiRequest(`/api/db/albums/${albumId}`)
+    apiRequest<AlbumDetalleData>(`/api/db/albums/${albumId}`)
       .then(datos => {
         if (activo) {
           setAlbum(datos);
@@ -33,7 +35,7 @@ function AlbumContenido({ albumId }) {
         }
       })
       .catch(err => {
-        if (activo) setError(err.message);
+        if (activo) setError(err instanceof Error ? err.message : "Error inesperado");
       })
       .finally(() => {
         if (activo) setLoading(false);
@@ -51,7 +53,7 @@ function AlbumContenido({ albumId }) {
   const canciones = album.canciones || [];
 
   const duracionTotal = canciones.every(c => c.duracion != null)
-    ? canciones.reduce((total, c) => total + c.duracion, 0)
+    ? canciones.reduce((total, c) => total + (c.duracion ?? 0), 0)
     : null;
 
   return (
